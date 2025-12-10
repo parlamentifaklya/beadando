@@ -1,0 +1,15 @@
+CC=gcc
+CFLAGS=-std=c11 -W -Wall -Wextra -pedantic -O2
+
+OBJ=main.o alphabet.o draw.o
+
+all: ascii
+
+ascii: $(OBJ)
+	$(CC) $(CFLAGS) -o ascii $(OBJ)
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $<
+
+clean:
+	rm -f *.o ascii
