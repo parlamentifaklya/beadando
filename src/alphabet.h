@@ -1,15 +1,15 @@
 #ifndef ALPHABET_H
 #define ALPHABET_H
 
-#include <stddef.h>
+#define ALPHABET_SIZE 26
 
-typedef struct
-{
+typedef struct {
+    char **lines;
     int height;
-    char **letters[26];
 } Alphabet;
 
-int load_alphabet(const char *filename, Alphabet *dest);
-void free_alphabet(Alphabet *a);
+Alphabet* load_alphabet(const char *filename);
+
+void free_alphabet(Alphabet *alphabet);
 
 #endif

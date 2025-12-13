@@ -3,6 +3,6 @@
 
 #include "alphabet.h"
 
-void draw_str(const Alphabet *a, const char *s);
+void draw_str(const char *str, const Alphabet *alphabet);
 
 #endif

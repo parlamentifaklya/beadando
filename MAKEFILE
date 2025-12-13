@@ -1,15 +1,24 @@
-CC=gcc
-CFLAGS=-std=c11 -W -Wall -Wextra -pedantic -O2
+CC = gcc
+CFLAGS = -W -Wall -Wextra -pedantic -std=c99
+TARGET = ascii_art.exe
+SRCDIR = src
+OBJS = $(SRCDIR)/main.o $(SRCDIR)/alphabet.o $(SRCDIR)/draw.o
 
-OBJ=main.o alphabet.o draw.o
+all: $(TARGET)
 
-all: ascii
+$(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) -o $(TARGET) $(OBJS)
 
-ascii: $(OBJ)
-	$(CC) $(CFLAGS) -o ascii $(OBJ)
+$(SRCDIR)/main.o: $(SRCDIR)/main.c $(SRCDIR)/alphabet.h $(SRCDIR)/draw.h
+	$(CC) $(CFLAGS) -c $(SRCDIR)/main.c -o $(SRCDIR)/main.o
 
-%.o: %.c
-	$(CC) $(CFLAGS) -c $<
+$(SRCDIR)/alphabet.o: $(SRCDIR)/alphabet.c $(SRCDIR)/alphabet.h
+	$(CC) $(CFLAGS) -c $(SRCDIR)/alphabet.c -o $(SRCDIR)/alphabet.o
+
+$(SRCDIR)/draw.o: $(SRCDIR)/draw.c $(SRCDIR)/draw.h $(SRCDIR)/alphabet.h
+	$(CC) $(CFLAGS) -c $(SRCDIR)/draw.c -o $(SRCDIR)/draw.o
 
 clean:
-	rm -f *.o ascii
+	del /Q $(SRCDIR)\*.o $(TARGET)
+
+.PHONY: all clean

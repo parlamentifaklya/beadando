@@ -1,45 +1,47 @@
+#include "alphabet.h"
+#include "draw.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "alphabet.h"
-#include "draw.h"
 
-int main(int argc, char **argv)
-{
-    if (argc != 2)
-    {
-        fprintf(stderr, "Használat: %s <alphabet_file>\n", argv[0]);
+#define MAX_LINE_LENGTH 1024
+
+static void remove_newline(char *str) {
+    size_t len = strlen(str);
+    if (len > 0 && str[len - 1] == '\n') {
+        str[len - 1] = '\0';
+    }
+}
+
+int main(int argc, char *argv[]) {
+    if (argc != 2) {
+        fprintf(stderr, "Hasznalat: %s <abece_fajl>\n", argv[0]);
+        fprintf(stderr, "Pelda: %s alphabet.txt\n", argv[0]);
         return 1;
     }
 
-    Alphabet a;
-    if (!load_alphabet(argv[1], &a))
-    {
-        fprintf(stderr, "Az ABC betöltése sikertelen!\n");
+    Alphabet *alphabet = load_alphabet(argv[1]);
+    if (!alphabet) {
         return 1;
     }
+
+    printf("ASCII Art Generator\n");
+    printf("Irj be szoveget (EOF: Linux Ctrl+D, Windows Ctrl+Z+Enter):\n\n");
+
+    char input[MAX_LINE_LENGTH];
     
-    char buffer[2048];
-
-    printf("Adj meg szöveget (EOF a kilépéshez):\n");
-
-    while (fgets(buffer, sizeof(buffer), stdin))
-    {
-        size_t len = strlen(buffer);
-        if (len > 0 && buffer[len - 1] == '\n')
-        {
-            buffer[len - 1] = '\0';
-        }
-
-        if (buffer[0] == '\0')
-        {
-            printf("(üres sor)\n");
-            continue;
-        }
+    while (fgets(input, sizeof(input), stdin)) {
+        remove_newline(input);
         
-        draw_str(&a, buffer);
+        if (strlen(input) > 0) {
+            draw_str(input, alphabet);
+            printf("\n");
+        }
     }
 
-    free_alphabet(&a);
+    printf("\nViszlat!\n");
+    
+    free_alphabet(alphabet);
+    
     return 0;
 }
